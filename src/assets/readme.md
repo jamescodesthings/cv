@@ -10,7 +10,7 @@ A headshot of James Macmillan at 1024x1024px, suitable for cropping to a circle.
 
 ### Logo
 
-The footer wordmark is the inline `src/templates/sections/logo.ejs`, copied from base-website, so it follows the theme. Keep it in step with base-website. `favicon.svg`, `favicon.ico` and `apple-touch-icon.png` are also copied from base-website.
+The footer wordmark is the inline `src/templates/sections/logo.ejs`, so it follows the theme. The logo partial, `favicon.svg`, `favicon.ico` and `apple-touch-icon.png` are vendored from codesthings-resources `logo/` by `make sync-resources`. Edit them there, never here.
 
 ### zipline.gif
 
