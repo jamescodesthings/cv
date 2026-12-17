@@ -3,12 +3,15 @@ SHELL := bash
 .SILENT:
 .SHELLFLAGS := -euo pipefail -c
 
+# one shell command, because the GNU Make 3.81 that ships with macOS ignores .ONESHELL and .SHELLFLAGS
 define docker-compose-run
-	docker compose build
-	docker compose run --service-ports --rm $(1) && exit_status=$$? || exit_status=$$?
-	[ "$$exit_status" -ne 0 ] && docker compose ps && docker compose logs
-	docker compose down
-	(exit $$exit_status)
+	set -e; \
+	docker compose build; \
+	exit_status=0; \
+	docker compose run --service-ports --rm $(1) || exit_status=$$?; \
+	if [ "$$exit_status" -ne 0 ]; then docker compose ps; docker compose logs; fi; \
+	docker compose down; \
+	exit $$exit_status
 endef
 
 # run the watcher and dev server in Docker on http://localhost:8080
