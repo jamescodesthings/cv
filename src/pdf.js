@@ -133,6 +133,8 @@ async function gotenbergConvert(html, outputPath) {
   formData.append('paperWidth', '8.27');
   formData.append('paperHeight', '11.7');
   formData.append('printBackground', 'true');
+  // Tags carry the headings, lists and links through to screen readers.
+  formData.append('generateTaggedPdf', 'true');
   // The devicon font comes from a CDN; without this the first PDF can print before it loads.
   formData.append('waitForExpression', "document.fonts.status === 'loaded' && document.fonts.check('16px devicon')");
   formData.append('files', new Blob([html], { type: 'text/html' }), 'index.html');
