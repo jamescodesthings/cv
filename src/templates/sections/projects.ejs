@@ -21,7 +21,7 @@
             <% if (tech.iconType === 'image') { %>
             <img src="assets/icons/<%= tech.icon.split('/').pop() %>" alt="<%= tech.label %>" class="badge-icon-img" />
             <% } else { %>
-            <i class="<%= tech.icon %> badge-icon"></i>
+            <i class="<%= tech.icon %> badge-icon" aria-hidden="true"></i>
             <% } %> <%= tech.label %>
           </span>
           <% }); %>
