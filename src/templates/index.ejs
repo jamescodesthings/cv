@@ -40,17 +40,20 @@
   </head>
   <body>
     <%- include('sections/dark-mode-switch') %>
-    <%- include('sections/header', { sidebar, profile }) %>
-    <% if (showCoverLetter) { %>
-    <%- include('sections/cover-letter', { coverLetter }) %>
-    <div class="page-break"></div>
-    <% } %>
-    <%- include('sections/experience', { experience }) %>
-    <%- include('sections/skills', { sidebar, skills, education }) %>
-    <% if (showProjects) { %>
-    <div class="page-break"></div>
-    <%- include('sections/projects', { sidebar, projects }) %>
-    <% } %>
+    <%- include('sections/back-nav') %>
+    <main>
+      <%- include('sections/header', { sidebar, profile }) %>
+      <% if (showCoverLetter) { %>
+      <%- include('sections/cover-letter', { coverLetter }) %>
+      <div class="page-break"></div>
+      <% } %>
+      <%- include('sections/experience', { experience }) %>
+      <%- include('sections/skills', { sidebar, skills, education }) %>
+      <% if (showProjects) { %>
+      <div class="page-break"></div>
+      <%- include('sections/projects', { sidebar, projects }) %>
+      <% } %>
+    </main>
     <%- include('sections/footer') %>
   </body>
 </html>
